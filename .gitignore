@@ -1,0 +1,12 @@
+node_modules
+dist
+dist-ssr
+.vercel
+*.local
+.DS_Store
+
+# Raw local backup files (deployed assets live under public/assets/)
+new_achivemnents/
+Towfiqul alam cv 2026 (1).pdf
+WhatsApp Image *.jpeg
+PORTFOLIO_QA_REPORT.md

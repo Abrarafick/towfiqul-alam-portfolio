@@ -1,0 +1,305 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-midnight: #101C2C;
+    --color-ivory: #F3EFE6;
+    --color-gold: #C6A66B;
+    --color-charcoal: #292929;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    background-color: #101C2C;
+    color: #F3EFE6;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+    font-feature-settings: 'kern' 1, 'liga' 1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    overflow-x: hidden;
+    overscroll-behavior-x: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: rgba(198, 166, 107, 0.32);
+    color: #FAF8F3;
+  }
+
+  button,
+  a,
+  [role='button'],
+  [role='tab'] {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-editorial {
+    font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+    font-feature-settings: 'kern' 1, 'liga' 1, 'dlig' 1;
+  }
+}
+
+/* Fluid multi-device container padding & max-width */
+.editorial-container {
+  width: 100%;
+  max-width: 82rem;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: clamp(1rem, 3.5vw, 2.75rem);
+  padding-right: clamp(1rem, 3.5vw, 2.75rem);
+}
+
+@media (min-width: 1600px) {
+  .editorial-container {
+    max-width: 86rem;
+  }
+}
+
+/* iOS Apple Material Translucent Header & Modal Blur */
+.ios-glass-header {
+  -webkit-backdrop-filter: saturate(180%) blur(18px);
+  backdrop-filter: saturate(180%) blur(18px);
+}
+
+.ios-glass-modal {
+  -webkit-backdrop-filter: saturate(150%) blur(16px);
+  backdrop-filter: saturate(150%) blur(16px);
+}
+
+/* Safe-area utilities for iPhone Dynamic Island & Home Indicator */
+.safe-top {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+.safe-bottom {
+  padding-bottom: max(1rem, env(safe-area-inset-bottom, 0px));
+}
+
+/* GPU compositor promotion for butter-smooth 60/120fps WebKit scrolling */
+.gpu-smooth {
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Prevents WebKit CSS multi-column tearing and flicker on iOS Safari */
+.ios-masonry-item {
+  -webkit-column-break-inside: avoid;
+  page-break-inside: avoid;
+  break-inside: avoid;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  transform: translateZ(0);
+}
+
+/* Subtle archival print grain texture */
+.editorial-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.026'/%3E%3C/svg%3E");
+}
+
+/* Architectural hairline grid accents */
+.editorial-grid-dark {
+  background-size: 72px 72px;
+  background-image:
+    linear-gradient(to right, rgba(198, 166, 107, 0.032) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(198, 166, 107, 0.032) 1px, transparent 1px);
+}
+
+.editorial-grid-light {
+  background-size: 72px 72px;
+  background-image:
+    linear-gradient(to right, rgba(16, 28, 44, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(16, 28, 44, 0.025) 1px, transparent 1px);
+}
+
+/* Custom subtle scrollbar on desktop */
+@media (hover: hover) and (pointer: fine) {
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #0A131E;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #2B3E57;
+    border-radius: 9999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #C6A66B;
+  }
+}
+
+/* Hide horizontal scrollbar on mobile filter strips while preserving native momentum scroll */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* ==========================================================================
+   BESPOKE LUXURY FEATURE SURFACES (Machined Inner Bevel + Pointer Track-Light)
+   ========================================================================== */
+
+/* Light surface cards (on Warm Ivory #F3EFE6 / #FAF8F3) */
+.feature-surface-light {
+  position: relative;
+  border-radius: 0.875rem;
+  overflow: hidden;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.88),
+    0 8px 24px -12px rgba(16, 28, 44, 0.07);
+  transition:
+    transform 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.38s ease,
+    background-color 0.38s ease;
+}
+
+.feature-surface-light::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    420px circle at var(--spot-x, 50%) var(--spot-y, 0%),
+    rgba(198, 166, 107, 0.16) 0%,
+    rgba(198, 166, 107, 0.05) 45%,
+    transparent 78%
+  );
+  transition: opacity 0.45s ease;
+}
+
+.feature-surface-light:active {
+  transform: scale(0.993);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .feature-surface-light:hover {
+    transform: translate3d(0, -4px, 0);
+    border-color: rgba(198, 166, 107, 0.55);
+    box-shadow:
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.95),
+      0 22px 44px -16px rgba(16, 28, 44, 0.13),
+      0 6px 20px -8px rgba(198, 166, 107, 0.2);
+  }
+
+  .feature-surface-light:hover::before {
+    opacity: 1;
+  }
+}
+
+/* Dark surface cards (on Midnight Navy #101C2C) */
+.feature-surface-dark {
+  position: relative;
+  border-radius: 0.875rem;
+  overflow: hidden;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.06),
+    0 14px 32px -14px rgba(5, 10, 18, 0.5);
+  transition:
+    transform 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.38s ease,
+    background-color 0.38s ease;
+}
+
+.feature-surface-dark::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    420px circle at var(--spot-x, 50%) var(--spot-y, 0%),
+    rgba(198, 166, 107, 0.15) 0%,
+    rgba(198, 166, 107, 0.04) 48%,
+    transparent 78%
+  );
+  transition: opacity 0.45s ease;
+}
+
+.feature-surface-dark:active {
+  transform: scale(0.993);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .feature-surface-dark:hover {
+    transform: translate3d(0, -4px, 0);
+    border-color: rgba(198, 166, 107, 0.48);
+    box-shadow:
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.1),
+      0 26px 52px -16px rgba(4, 9, 16, 0.65),
+      0 8px 24px -10px rgba(198, 166, 107, 0.18);
+  }
+
+  .feature-surface-dark:hover::before {
+    opacity: 1;
+  }
+}
+
+/* Gentle hover lift utility */
+.editorial-hover-lift {
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  transition:
+    transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.35s ease,
+    background-color 0.35s ease;
+}
+
+.editorial-hover-lift:active {
+  transform: scale(0.993);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .editorial-hover-lift:hover {
+    transform: translate3d(0, -3.5px, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .feature-surface-light:hover,
+  .feature-surface-light:active,
+  .feature-surface-dark:hover,
+  .feature-surface-dark:active,
+  .editorial-hover-lift:hover,
+  .editorial-hover-lift:active {
+    transform: none;
+  }
+}
